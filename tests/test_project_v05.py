@@ -1,13 +1,13 @@
 """Persistence, CLI interoperability, bilingual media and verified template integration."""
 import json
 from pathlib import Path
-import shutil
 import subprocess
 from zipfile import ZipFile
 
 import pytest
 from pptx import Presentation
 
+from ppb.advanced.runtime import tool_path
 from ppb.application import narration as voice
 from ppb.application.build import export, read_for_export
 from ppb.application.project_build import build_project
@@ -109,7 +109,7 @@ def test_curated_editable_slots_and_theme(tmp_path):
         assert len({s.shape_id for s in shapes}) == len(shapes)
 
 
-@pytest.mark.skipif(not shutil.which('ffmpeg') or not shutil.which('ffprobe'), reason='Requires FFmpeg')
+@pytest.mark.skipif(not tool_path('ffmpeg') or not tool_path('ffprobe'), reason='Requires FFmpeg')
 def test_join_and_embed_bilingual_ranges(tmp_path):
     p = make_project(tmp_path)
     bundle = tmp_path / 'chunks'; bundle.mkdir()

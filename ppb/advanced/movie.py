@@ -3,7 +3,6 @@ from io import BytesIO
 import json
 import math
 from pathlib import Path
-import shutil
 import subprocess
 from tempfile import TemporaryDirectory, TemporaryFile
 
@@ -11,7 +10,7 @@ from PIL import Image
 from pptx import Presentation
 from pptx.oxml.ns import qn
 
-from ppb.advanced.runtime import atomic_output, tool
+from ppb.advanced.runtime import atomic_output, missing_tool, tool, tool_path
 from ppb.advanced.shows import Context, Theme, compile_timeline
 from ppb.rendering.audio import embed_mp3
 
@@ -63,9 +62,9 @@ def _video_args(fps):
 
 
 def _clip(path, base, paint, duration, fps):
-    binary = shutil.which('ffmpeg')
+    binary = tool_path('ffmpeg')
     if not binary:
-        raise RuntimeError('Install FFmpeg and put it on PATH')
+        raise RuntimeError(missing_tool('ffmpeg'))
     args = [binary, '-v', 'error', '-y', '-f', 'rawvideo', '-pixel_format', 'rgb24',
             '-video_size', f'{base.width}x{base.height}', '-framerate', str(fps), '-i', 'pipe:0',
             '-an', *_video_args(fps), str(path)]

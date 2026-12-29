@@ -18,7 +18,8 @@
       ],
       "actions": [
         "capabilities",
-        "module-inventory"
+        "module-inventory",
+        "doctor"
       ],
       "libraries": [
         "pydantic"
@@ -38,8 +39,8 @@
         "advanced/desktop": true,
         "desktop_project": true
       },
-      "runtimeSourceVersion": "0.8.0.dev0",
-      "installedDistributionVersion": "0.8.0.dev0",
+      "runtimeSourceVersion": "0.8.1",
+      "installedDistributionVersion": "0.8.1",
       "detectedDependencies": {
         "pydantic": "2.14.4"
       },
@@ -75,8 +76,8 @@
         "authoring/pipeline": true,
         "authoring/operations": true
       },
-      "runtimeSourceVersion": "0.8.0.dev0",
-      "installedDistributionVersion": "0.8.0.dev0",
+      "runtimeSourceVersion": "0.8.1",
+      "installedDistributionVersion": "0.8.1",
       "detectedDependencies": {
         "pydantic": "2.14.4"
       },
@@ -103,8 +104,8 @@
       "sourcePresence": {
         "authoring/strategy": true
       },
-      "runtimeSourceVersion": "0.8.0.dev0",
-      "installedDistributionVersion": "0.8.0.dev0",
+      "runtimeSourceVersion": "0.8.1",
+      "installedDistributionVersion": "0.8.1",
       "detectedDependencies": {
         "pydantic": "2.14.4"
       },
@@ -145,8 +146,8 @@
         "authoring/research": true,
         "advanced/evidence": true
       },
-      "runtimeSourceVersion": "0.8.0.dev0",
-      "installedDistributionVersion": "0.8.0.dev0",
+      "runtimeSourceVersion": "0.8.1",
+      "installedDistributionVersion": "0.8.1",
       "detectedDependencies": {
         "pydantic": "2.14.4",
         "pypdf": "6.21.4",
@@ -187,8 +188,8 @@
         "rendering/template": true,
         "rendering/curated": true
       },
-      "runtimeSourceVersion": "0.8.0.dev0",
-      "installedDistributionVersion": "0.8.0.dev0",
+      "runtimeSourceVersion": "0.8.1",
+      "installedDistributionVersion": "0.8.1",
       "detectedDependencies": {
         "python-pptx": "1.0.2",
         "lxml": "6.1.3",
@@ -225,8 +226,8 @@
         "application/validate": true,
         "application/capabilities": true
       },
-      "runtimeSourceVersion": "0.8.0.dev0",
-      "installedDistributionVersion": "0.8.0.dev0",
+      "runtimeSourceVersion": "0.8.1",
+      "installedDistributionVersion": "0.8.1",
       "detectedDependencies": {
         "pydantic": "2.14.4"
       },
@@ -253,8 +254,8 @@
         "application/project_build": true,
         "cli/project": true
       },
-      "runtimeSourceVersion": "0.8.0.dev0",
-      "installedDistributionVersion": "0.8.0.dev0",
+      "runtimeSourceVersion": "0.8.1",
+      "installedDistributionVersion": "0.8.1",
       "detectedDependencies": {},
       "availableUpdate": null,
       "readiness": "not-probed"
@@ -291,8 +292,8 @@
         "application/voice": true,
         "advanced/speech": true
       },
-      "runtimeSourceVersion": "0.8.0.dev0",
-      "installedDistributionVersion": "0.8.0.dev0",
+      "runtimeSourceVersion": "0.8.1",
+      "installedDistributionVersion": "0.8.1",
       "detectedDependencies": {
         "kokoro-onnx": null,
         "numpy": "2.5.5"
@@ -332,8 +333,8 @@
         "rendering/audio": true,
         "rendering/native_show": true
       },
-      "runtimeSourceVersion": "0.8.0.dev0",
-      "installedDistributionVersion": "0.8.0.dev0",
+      "runtimeSourceVersion": "0.8.1",
+      "installedDistributionVersion": "0.8.1",
       "detectedDependencies": {
         "python-pptx": "1.0.2",
         "lxml": "6.1.3",
@@ -365,8 +366,8 @@
       "sourcePresence": {
         "rendering/pdf": true
       },
-      "runtimeSourceVersion": "0.8.0.dev0",
-      "installedDistributionVersion": "0.8.0.dev0",
+      "runtimeSourceVersion": "0.8.1",
+      "installedDistributionVersion": "0.8.1",
       "detectedDependencies": {
         "python-pptx": "1.0.2",
         "pypdf": "6.21.4"
@@ -404,8 +405,8 @@
         "advanced/movie": true,
         "advanced/shows": true
       },
-      "runtimeSourceVersion": "0.8.0.dev0",
-      "installedDistributionVersion": "0.8.0.dev0",
+      "runtimeSourceVersion": "0.8.1",
+      "installedDistributionVersion": "0.8.1",
       "detectedDependencies": {
         "python-pptx": "1.0.2",
         "lxml": "6.1.3",

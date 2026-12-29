@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import tempfile
 
+from ppb.advanced.runtime import missing_tool, tool_path
 from ppb.storage.project import _id
 
 LIMIT = 4950
@@ -125,9 +126,9 @@ def export_exchange(project, lang, output, limit=LIMIT):
 
 
 def _run(program, *args):
-    if not shutil.which(program):
-        raise ValueError(f'Install {program} and put it on PATH')
-    result = subprocess.run([program, *map(str, args)], capture_output=True, text=True, timeout=300)
+    if not (binary := tool_path(program)):
+        raise ValueError(missing_tool(program))
+    result = subprocess.run([binary, *map(str, args)], capture_output=True, text=True, timeout=300)
     if result.returncode:
         raise ValueError(f'{program}: {result.stderr.strip()[-800:]}')
     return result.stdout
@@ -255,9 +256,9 @@ def audition(project, recording_id, start_ms=0, end_ms=None):
     end = row['duration_ms'] if end_ms is None else end_ms
     if not 0 <= start_ms < end <= row['duration_ms']:
         raise ValueError('Audition requires a range within the recording duration')
-    if not shutil.which('ffplay'):
-        raise ValueError('Install FFplay and add it to PATH to preview an MP3')
-    return subprocess.Popen(['ffplay', '-loglevel', 'error', '-nodisp', '-autoexit', '-ss', str(start_ms/1000),
+    if not (binary := tool_path('ffplay')):
+        raise ValueError(missing_tool('ffplay'))
+    return subprocess.Popen([binary, '-loglevel', 'error', '-nodisp', '-autoexit', '-ss', str(start_ms/1000),
                              '-t', str((end-start_ms)/1000), str(project.root / row['path'])])
 
 

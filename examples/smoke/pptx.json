@@ -1,0 +1,5 @@
+{
+  "source": "examples/basic.ready.xml",
+  "template": "templates/Template.pptx",
+  "output": "output/module-smoke/demo.pptx"
+}

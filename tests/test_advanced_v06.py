@@ -3,7 +3,6 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 from pathlib import Path
-import shutil
 from threading import Event
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -12,6 +11,8 @@ from zipfile import ZipFile
 from PIL import Image
 import pytest
 
+from ppb.modular.prerequisites import office_problem
+from ppb.advanced.runtime import tool_path
 from ppb.advanced.evidence import Evidence
 from ppb.advanced.http import server
 from ppb.advanced.runtime import Resources, tool
@@ -148,7 +149,7 @@ def test_http_and_cli_registry(capsys, tmp_path):
 
 def test_media_best_effort_and_native_timing(tmp_path):
     pytest.importorskip('pypdfium2')
-    if not all(shutil.which(x) for x in ('ffmpeg','ffprobe')) or not (os.getenv('PPB_OFFICE_HELPER') or shutil.which('soffice')):
+    if not all(tool_path(x) for x in ('ffmpeg','ffprobe')) or office_problem():
         pytest.skip('requires FFmpeg and LibreOffice')
     template = Path('templates/Template.pptx')
     if not template.is_file():

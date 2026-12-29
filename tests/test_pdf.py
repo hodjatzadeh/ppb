@@ -49,7 +49,8 @@ def test_pdf_rejects_paper_or_missing_pages_without_replacing_output(tmp_path,co
     assert target.read_bytes() == b'keep this'
 
 
-@pytest.mark.skipif(not os.environ.get('PPB_OFFICE_HELPER'), reason='Opt in with PPB_OFFICE_HELPER and a working LibreOffice converter')
+@pytest.mark.skipif(not (os.environ.get('PPB_OFFICE_HELPER') or os.environ.get('PPB_TEST_LIBREOFFICE') == '1'),
+                    reason='Set PPB_TEST_LIBREOFFICE=1 and configure a working LibreOffice converter')
 def test_real_libreoffice_on_custom_size(tmp_path):
     source, target = tmp_path / 'source.pptx', tmp_path / 'export.pdf'
     width, height = fixture_deck(source)

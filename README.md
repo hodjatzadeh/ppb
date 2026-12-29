@@ -49,3 +49,7 @@ See [the corrective handoff](docs/PROJECT_WORKFLOW_v0.7.md) for native slideshow
 
 See `docs/PPB_MODULAR_ARCHITECTURE_v0.8.md` and `docs/PPB_GITHUB_MODULE_GUIDE.md`.
 Run `ppb module workflow info` or `ppb module workflow ui` (Tk required).
+
+## v0.8.1 Windows smoke-test patch
+
+See [Windows setup and smoke tests](docs/WINDOWS_SMOKE.md). Run `ppb module core doctor` to check local prerequisites. The speech extra is skipped on Python 3.14+; use Python 3.12 x64 on Windows if you need Kokoro.

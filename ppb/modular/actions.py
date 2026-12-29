@@ -45,6 +45,11 @@ def pdf_export(pptx, output):
     return {'output': str(export_pdf(pptx, output))}
 
 
-ACTIONS = {'module-inventory': module_inventory, 'template-catalog': template_catalog,
+def doctor():
+    from ppb.modular.prerequisites import report
+    return report()
+
+
+ACTIONS = {'doctor': doctor, 'module-inventory': module_inventory, 'template-catalog': template_catalog,
            'author-validate': author_validate, 'author-apply': author_apply,
            'narration-plan': narration_plan, 'pptx-build': pptx_build, 'pdf-export': pdf_export}

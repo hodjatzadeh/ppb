@@ -1,12 +1,12 @@
 from pathlib import Path
 import json
-import shutil
 import subprocess
 from zipfile import ZipFile
 
 import pytest
 from pptx import Presentation
 
+from ppb.advanced.runtime import tool_path
 from ppb.application.edit import apply_answers
 from ppb.application.prepare import prepare
 from ppb.application.validate import validate
@@ -55,7 +55,7 @@ def test_section_only(tmp_path):
 
 
 def test_audio_package(tmp_path):
-    ffmpeg = shutil.which('ffmpeg')
+    ffmpeg = tool_path('ffmpeg')
     if not ffmpeg: pytest.skip('FFmpeg is unavailable')
     doc = ready(tmp_path)
     with pytest.raises(ValueError, match='Missing narration'):

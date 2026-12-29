@@ -165,6 +165,10 @@ class Workbench:
             if v and Path(v).suffix.lower() != suffix:
                 raise ValueError(f'Output must use the {suffix} extension')
         narration.language(language)
+        if mp4:
+            from ppb.modular.prerequisites import media_blockers
+            if problems := media_blockers():
+                raise RuntimeError('MP4 prerequisites missing: ' + ' '.join(problems))
         with self.resources.video, TemporaryDirectory(prefix='ppb-build-') as folder:
             tmp = Path(folder)
             tracks = {}

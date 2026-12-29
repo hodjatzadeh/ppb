@@ -1,5 +1,4 @@
 """Independent producer/consumer checks, plus real PPTX package integration."""
-import shutil
 from zipfile import ZipFile
 
 from lxml import etree
@@ -9,6 +8,7 @@ from pptx.enum.chart import XL_CHART_TYPE
 from pptx.util import Inches
 import pytest
 
+from ppb.advanced.runtime import tool_path
 from ppb.advanced.runtime import tool
 from ppb.authoring import content_mix, strategy
 from ppb.authoring.pipeline import Pipeline
@@ -107,7 +107,7 @@ def test_native_show_rejects_mixed_clocks():
 
 
 def test_native_timing_structure_and_static_original(tmp_path):
-    if not all(shutil.which(x) for x in ('ffmpeg','ffprobe')):
+    if not all(tool_path(x) for x in ('ffmpeg','ffprobe')):
         pytest.skip('requires FFmpeg and FFprobe')
     from examples.native_show.create_input import fixture
     from ppb.application.build import export

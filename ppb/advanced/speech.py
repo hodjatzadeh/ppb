@@ -1,13 +1,13 @@
 """Local Kokoro ONNX speech. Never send scripts to a remote provider."""
 from dataclasses import asdict, dataclass
-import os
 from pathlib import Path
 import re
 from threading import Lock
 import unicodedata
 import wave
 
-from ppb.advanced.runtime import atomic_output, tool
+from ppb.advanced.runtime import atomic_output, missing_tool, tool, tool_path
+from ppb.modular.prerequisites import KOKORO_ASSETS, model_root, speech_blockers
 
 
 @dataclass(frozen=True)
@@ -56,19 +56,17 @@ def segments(text):
 class KokoroSpeech:
     """Reuse one CPU session per instance and serialize access to phonemizers."""
     def __init__(self, model_dir=None):
-        self.root = Path(model_dir or os.environ.get('PPB_KOKORO_DIR', Path.home() / '.ppb' / 'kokoro'))
+        self.root = model_root(model_dir)
         self._engine = None
         self._lock = Lock()
 
     def _load(self):
-        model, pack = (self.root / n for n in ('kokoro-v1.0.onnx', 'voices-v1.0.bin'))
-        if not model.is_file() or not pack.is_file():
-            raise ValueError(f'Install the two Kokoro v1.0 assets in {self.root}; see the v0.6 guide')
+        model, pack = (self.root / name for name in KOKORO_ASSETS)
         try:
             from kokoro_onnx import Kokoro
             import onnxruntime as ort
-        except ImportError as exc:
-            raise RuntimeError('Install the speech extra: pip install ".[speech]"') from exc
+        except (ImportError, OSError) as exc:
+            raise RuntimeError(f'Kokoro or ONNX Runtime failed to load: {exc}. See docs/WINDOWS_SMOKE.md.') from exc
         options = ort.SessionOptions()
         options.intra_op_num_threads = 2
         options.inter_op_num_threads = 1
@@ -89,6 +87,10 @@ class KokoroSpeech:
         target = Path(output)
         if target.suffix.lower() not in ('.wav', '.mp3'):
             raise ValueError('Speech output must be WAV or MP3')
+        if self._engine is None and (problems := speech_blockers(self.root)):
+            raise RuntimeError(' '.join(problems))
+        if target.suffix.lower() == '.mp3' and not tool_path('ffmpeg'):
+            raise RuntimeError(missing_tool('ffmpeg'))
         import numpy as np
         with atomic_output(target) as candidate, self._lock:
             if self._engine is None:

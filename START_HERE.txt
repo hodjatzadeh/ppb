@@ -1,9 +1,9 @@
-PPB v0.8 private developer handoff
+PPB 0.8.1 — Windows smoke-test patch
 
-1. Extract PPB_v0.8_Runtime.zip (contains editable source, tests and the supplied private PowerPoint template).
-2. Create and activate a Python 3.10+ venv at its root and run: python -m pip install -e ".[test,media,research]"
-3. Try: ppb module strategy info
-4. Try: ppb module strategy ui  (requires Tkinter and a desktop)
-5. Modules are source handoff packs; use this same runtime. The packs are not individually installable distributions.
-6. Start with docs/PPB_MODULAR_ARCHITECTURE_v0.8.md and docs/PPB_GITHUB_MODULE_GUIDE.md.
-7. Do not publish private assets. No remote repository was modified.
+Extract the runtime to a new directory. Do not overwrite existing projects or venvs.
+See docs/WINDOWS_SMOKE.md for PowerShell setup and copy/paste tests.
+Run `ppb module core doctor` to see local prerequisites.
+Kokoro uses Python 3.10–3.13 (recommend 3.12 x64 on Windows); use the existing
+Python 3.15 install for non-synthesis features if desired. No external binaries,
+model weights, or private curated assets are automatically installed.
+The module packs are source handoffs over this shared runtime.

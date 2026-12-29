@@ -20,10 +20,21 @@ def atomic_output(output):
         os.replace(candidate, target)
 
 
+def tool_path(name):
+    """Resolve an executable consistently for checks and actual jobs."""
+    if name in ('ffmpeg', 'ffprobe', 'ffplay') and (folder := os.getenv('PPB_FFMPEG_DIR')):
+        name = str(Path(folder).expanduser().resolve() / (name + ('.exe' if os.name == 'nt' else '')))
+    return shutil.which(name)
+
+
+def missing_tool(name):
+    return f'Install {name} and add it to PATH, or set PPB_FFMPEG_DIR to the FFmpeg bin directory.'
+
+
 def tool(name, *args, timeout=180, data=None):
-    binary = shutil.which(name)
+    binary = tool_path(name)
     if not binary:
-        raise RuntimeError(f'Install {name} and put it on PATH')
+        raise RuntimeError(missing_tool(name) if name in ('ffmpeg', 'ffprobe', 'ffplay') else f'Install {name} and put it on PATH')
     result = subprocess.run([binary, *map(str, args)], input=data, capture_output=True,
                             check=False, timeout=timeout)
     if result.returncode:

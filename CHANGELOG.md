@@ -37,3 +37,8 @@
 - Scoped module CLI and shared Tk module console; separate developer source handoffs.
 - Correlated retry/replacement/cancel for failed registered FIFO providers, with persistent diagnostic history.
 - Proposed versioned core/orchestration split and GitHub migration guide; v0.1 baseline unchanged.
+
+## 0.8.1
+- Ship strict PPTX/video examples separately from the intentional authoring draft.
+- Gate Kokoro dependencies by interpreter, and report the supported speech setup before synthesis.
+- Add a prerequisite report, aggregate MP4 blockers, and support an explicit FFmpeg bin directory.

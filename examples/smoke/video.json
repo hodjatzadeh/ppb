@@ -1,0 +1,7 @@
+{
+  "source": "examples/basic.ready.xml",
+  "template": "templates/Template.pptx",
+  "mp4": "output/module-smoke/demo.mp4",
+  "fps": 12,
+  "width": 480
+}

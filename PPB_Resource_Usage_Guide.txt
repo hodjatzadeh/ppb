@@ -66,3 +66,6 @@ read ppb/authoring/{pipeline,contracts}.py and ppb/modular/recovery.py; the
 only queue ports are strategy.v1, template.v1 and research.find.v1. For a
 single-module rewrite open its ZIP manifest and scoped source; use runtime
 info and versioned fixtures rather than copying whole project history to AI.
+
+V0.8.1 Windows setup and smoke: docs/WINDOWS_SMOKE.md and examples/smoke/.
+Use examples/basic.xml only for draft authoring; use basic.ready.xml for strict smoke.

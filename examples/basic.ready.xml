@@ -1,0 +1,6 @@
+<Presentation Title="Pilot Decision" Heading="A measurable decision">
+  <Section Title="Pilot Plan" Heading="Establish the test">
+    <Slide Title="Baseline" Heading="Set the baseline">Record the current turnaround time before starting the pilot.</Slide>
+    <Slide Title="Decision" Heading="Review the pilot">Compare the result with the baseline before deciding whether to expand.</Slide>
+  </Section>
+</Presentation>

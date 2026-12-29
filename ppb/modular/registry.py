@@ -20,7 +20,7 @@ class Module:
 MODULES = {
     'core': Module('Contracts, diagnostics, registry and presentation-neutral transports',
                    ('modular','domain','advanced/runtime','advanced/service','advanced/http','cli/app','cli/advanced','desktop','advanced/desktop','desktop_project'),
-                   ('capabilities', 'module-inventory'), ('pydantic',)),
+                   ('capabilities', 'module-inventory', 'doctor'), ('pydantic',)),
     'workflow': Module('Durable FIFO, operator review, compatible recovery', ('authoring/contracts','authoring/pipeline','authoring/operations'),
                        ('pipeline-enqueue','pipeline-run','pipeline-status','pipeline-submit','pipeline-review','pipeline-recover','pipeline-resolve','pipeline-diagnostics'), ('pydantic',)),
     'strategy': Module('Macro rationale before research', ('authoring/strategy',), ('strategy-propose',), ('pydantic',), ports=('strategy.v1',)),

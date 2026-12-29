@@ -2,7 +2,6 @@
 from decimal import Decimal
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -11,24 +10,20 @@ from pptx import Presentation
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import FloatObject, RectangleObject
 
+from ppb.modular.prerequisites import office_backend, office_problem
+
 EMU_PER_POINT = Decimal(12700)
 MAX_ROUNDING_PT = Decimal('0.15')
 EXACT_BOX_TOLERANCE_PT = Decimal('0.0001')
 
 
 def _convert(source, directory):
-    helper = os.environ.get('PPB_OFFICE_HELPER')
+    if problem := office_problem():
+        raise RuntimeError(problem + " Your PPTX was not changed.")
+    helper, engine = office_backend()
     if helper:
         command = [sys.executable, helper, str(source), 'pdf', str(directory)]
     else:
-        candidates = [os.environ.get('SOFFICE_BINARY'), shutil.which('soffice'), shutil.which('libreoffice')]
-        if os.name == 'nt':
-            candidates.extend(str(Path(os.environ.get(key, 'C:/Program Files')) / 'LibreOffice/program/soffice.exe') for key in ('ProgramFiles', 'ProgramFiles(x86)'))
-        if sys.platform == 'darwin':
-            candidates.append('/Applications/LibreOffice.app/Contents/MacOS/soffice')
-        engine = next((item for item in candidates if item and (Path(item).is_file() or shutil.which(item))), None)
-        if not engine:
-            raise RuntimeError('Install LibreOffice or set SOFFICE_BINARY to its executable. Your PPTX was not changed.')
         command = [engine, f'-env:UserInstallation={(directory / "profile").as_uri()}', '--headless', '--norestore', '--convert-to', 'pdf:impress_pdf_Export', '--outdir', str(directory), str(source)]
     try:
         result = subprocess.run(command, shell=False, capture_output=True, text=True, errors='replace', timeout=180)
@@ -59,6 +54,8 @@ def export_pdf(pptx, output, *, converter=None):
     source, target = Path(pptx).resolve(), Path(output).resolve()
     if source.suffix.lower() != '.pptx' or target.suffix.lower() != '.pdf' or source == target:
         raise ValueError('Choose a PPTX source and a separate .pdf destination')
+    if not source.is_file():
+        raise FileNotFoundError(f"PPTX source not found: {source}. Build it before exporting PDF.")
     deck = Presentation(source)
     expected = (Decimal(0), Decimal(0), Decimal(deck.slide_width) / EMU_PER_POINT, Decimal(deck.slide_height) / EMU_PER_POINT)
     target.parent.mkdir(parents=True, exist_ok=True)
