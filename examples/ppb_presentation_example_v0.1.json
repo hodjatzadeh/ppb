@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "format": "ppb.presentation",
+  "schemaVersion": "1.0.0",
+  "documentStatus": "ready",
+  "presentation": {
+    "id": "pres_demo_001",
+    "title": "Market Overview",
+    "heading": "Market Overview and Strategic Context",
+    "attributes": {
+      "owner": "Strategy Team"
+    },
+    "sections": [
+      {
+        "id": "sec_context",
+        "title": "Market Context",
+        "heading": "Understanding the Market",
+        "attributes": {},
+        "slides": [
+          {
+            "id": "sld_context_001",
+            "title": "Market Size",
+            "heading": "The Market Is Expanding",
+            "attributes": {},
+            "referenceIds": [
+              "ref_report_2026"
+            ],
+            "content": [
+              {
+                "id": "blk_par_001",
+                "type": "paragraph",
+                "title": "Recent Growth",
+                "text": "The market has expanded over the measured period.",
+                "description": "Replace this sample with validated source data."
+              },
+              {
+                "id": "blk_list_001",
+                "type": "list",
+                "title": "Key Drivers",
+                "ordered": false,
+                "items": [
+                  "Increasing customer demand",
+                  "New distribution channels",
+                  "Improved product availability"
+                ]
+              }
+            ],
+            "presenterScript": "Explain the growth drivers and qualify the evidence."
+          }
+        ]
+      }
+    ]
+  },
+  "opening": {
+    "enabled": true,
+    "titleMode": "presentation_title"
+  },
+  "references": {
+    "title": "References",
+    "heading": "Sources and Further Reading",
+    "items": [
+      {
+        "id": "ref_report_2026",
+        "authors": [
+          "Example Research Group"
+        ],
+        "title": "Annual Market Report",
+        "year": 2026,
+        "url": "https://example.org/report"
+      }
+    ]
+  },
+  "closing": {
+    "enabled": true,
+    "title": "Thank You"
+  }
+}

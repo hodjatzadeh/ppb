@@ -1,0 +1,126 @@
+{
+  "format": "ppb.presentation",
+  "schemaVersion": "1.0.0",
+  "documentStatus": "draft",
+  "presentation": {
+    "id": "pres_001",
+    "title": "Pilot Decision",
+    "heading": null,
+    "attributes": {},
+    "sections": [
+      {
+        "id": "sec_001",
+        "title": "Pilot Plan",
+        "heading": null,
+        "attributes": {},
+        "slides": [
+          {
+            "id": "curated_1",
+            "title": "Deployment steps",
+            "heading": "Plan and deliver",
+            "content": [
+              {
+                "id": "visual_1",
+                "type": "curated",
+                "title": "Deployment steps",
+                "category": "PROCESS",
+                "items": [
+                  {
+                    "title": "Review",
+                    "body": "Confirm scope and audience."
+                  },
+                  {
+                    "title": "Design",
+                    "body": "Choose layouts and evidence."
+                  },
+                  {
+                    "title": "Build",
+                    "body": "Assemble and check the deck."
+                  },
+                  {
+                    "title": "Release",
+                    "body": "Export and verify the files."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "curated_2",
+            "title": "Release timeline",
+            "heading": "Sequence the milestones",
+            "content": [
+              {
+                "id": "visual_2",
+                "type": "curated",
+                "title": "Release timeline",
+                "category": "TIMELINE",
+                "items": [
+                  {
+                    "title": "Draft",
+                    "body": "Write the first specification.",
+                    "year": "2023"
+                  },
+                  {
+                    "title": "Pilot",
+                    "body": "Test the full workflow.",
+                    "year": "2024"
+                  },
+                  {
+                    "title": "Launch",
+                    "body": "Publish the first release.",
+                    "year": "2025"
+                  },
+                  {
+                    "title": "Improve",
+                    "body": "Review user feedback.",
+                    "year": "2026"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "curated_3",
+            "title": "Quality criteria",
+            "heading": "Check readiness",
+            "content": [
+              {
+                "id": "visual_3",
+                "type": "curated",
+                "title": "Quality criteria",
+                "category": "GENERAL",
+                "items": [
+                  {
+                    "title": "Clarity",
+                    "body": "One clear point per slide."
+                  },
+                  {
+                    "title": "Evidence",
+                    "body": "Sources support the claims."
+                  },
+                  {
+                    "title": "Delivery",
+                    "body": "Speaker notes are separate."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "opening": {
+    "enabled": true,
+    "titleMode": "presentation_title"
+  },
+  "references": {
+    "title": "References",
+    "items": []
+  },
+  "closing": {
+    "enabled": true,
+    "title": "Thank You"
+  }
+}

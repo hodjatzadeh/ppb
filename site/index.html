@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPB | Presentation Workbench</title>
+<style>
+:root{color-scheme:light;--ink:#142839;--muted:#465d70;--line:#bfccd4;--blue:#174c79;--surface:#edf3f8;--white:#fff;--gold:#ffda8d}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f8fafc;font:16px/1.55 system-ui,sans-serif}header{background:#132d43;color:white;padding:34px max(22px,calc((100% - 1110px)/2));white-space:normal}header p{max-width:630px;color:#d8e6ef;margin:10px 0 0}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(28px,5vw,56px);letter-spacing:-.045em;line-height:1.06;margin:6px 0}h2{font-size:26px;line-height:1.18;margin-bottom:12px}h3{font-size:18px;margin-bottom:7px}.badge{font-size:13px;font-weight:700;color:var(--gold)}main{max-width:1154px;margin:auto;padding:26px 22px 50px}.path{display:flex;flex-wrap:wrap;gap:8px;background:var(--surface);border:1px solid var(--line);padding:12px;margin-bottom:22px}.path a{padding:6px 10px;font-size:14px;font-weight:700;color:var(--blue)}.grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:20px;align-items:start}.panel{min-width:0;padding:22px;background:white;border:1px solid var(--line);margin-bottom:18px}.stripe{border-top:4px solid var(--blue)}label{font-weight:650;display:block;margin:12px 0 4px}textarea,input,select,button{font:inherit}textarea,input,select{width:100%;max-width:100%;color:var(--ink);background:white;border:1px solid #7891a4;border-radius:3px;padding:8px}textarea{resize:vertical}#result{min-height:223px;background:#f3f7fa}button{background:var(--blue);color:white;font-weight:650;border:1px solid var(--blue);border-radius:3px;padding:8px 12px;cursor:pointer;margin:9px 4px 3px 0}button.secondary{background:white;color:var(--blue)}button:disabled{opacity:.65;cursor:default}:focus-visible{outline:3px solid #a75400;outline-offset:2px}small,.note{color:var(--muted)}pre{padding:12px;background:#edf3f8;border-left:3px solid var(--blue);white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}details{border-top:1px solid var(--line);padding:9px 0}summary{font-weight:700;cursor:pointer}details p{margin:7px 0 2px}ul,ol{padding-left:22px}code{overflow-wrap:anywhere}footer{max-width:1154px;padding:0 22px 26px;margin:auto;color:var(--muted);font-size:14px}#status{min-height:24px;margin-top:7px}a{color:var(--blue)}[hidden]{display:none!important}@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.panel{padding:16px}main{padding:18px 12px}}
+</style>
+</head>
+<body>
+<header><div class="badge">PPB v0.6 · LOCAL DEVELOPMENT PREVIEW</div><h1>Presentation Workbench</h1><p>Approve the argument, collect only the evidence you need, and build the PowerPoint on your PC.</p></header>
+<main>
+<nav class="path" aria-label="Workflow"><a href="#prepare">1. Prepare a prompt</a><a href="#build">2. Build locally</a><a href="#reference">3. Check capabilities</a><a href="#projects">4. Local projects</a><a href="#advanced">5. Voice, research &amp; video</a></nav>
+<div class="grid">
+<section class="panel stripe" id="prepare"><h2>Prompt studio</h2><p class="note">Generates text locally. No data is sent and no AI service is called.</p>
+<form id="studio">
+<label for="phase">Work stage</label><select id="phase"><option value="strategy">Strategy proposal</option><option value="research">Research from approved strategy</option><option value="request">Complete a PPB data request</option></select>
+<div id="topic-group"><label for="topic">Presentation topic</label><input id="topic" maxlength="250" placeholder="Example: Decide whether to expand the pilot"></div>
+<label for="context" id="context-label">Audience, decision and constraints</label><textarea id="context" rows="4" placeholder="Who needs to decide, and what is holding them back?"></textarea>
+<div id="request-group" hidden><label for="request">Generated *.data_request.json</label><input type="file" id="request" accept="application/json,.json"></div>
+<button type="submit">Generate prompt</button>
+</form>
+<label for="result">Generated prompt</label><textarea id="result" readonly placeholder="The prompt will appear here."></textarea>
+<button id="copy" class="secondary" disabled>Copy prompt</button><button id="download" class="secondary" disabled>Download prompt</button>
+<p class="note" id="status" role="status" aria-live="polite"></p>
+</section>
+<div>
+<section class="panel stripe" id="build"><h2>Build on your PC</h2><p>Extract the project, use Python 3.10+ with Tk, and open a terminal in the extracted folder. Commands below use Windows' <code>py</code>; substitute <code>python</code> on Linux or macOS.</p>
+<details open><summary>Install and open the desktop app</summary><pre>py -m pip install -e .
+py -m ppb.desktop</pre></details>
+<details><summary>Import, request, and apply answers</summary><pre>py -m ppb.cli.app prepare examples/basic.xml -o output/input
+py -m ppb.cli.app apply output/input/basic.canonical.json examples/basic.answers.json -o output/resolved.json
+py -m ppb.cli.app validate output/resolved.json --strict</pre><p>Use the generated <code>.ai_prompt.txt</code> or load the separate data-request JSON into the studio with supporting context. Preserve IDs and leave unknown values null.</p></details>
+<details><summary>Request visuals or narration scripts</summary><pre>py -m ppb.cli.app prepare output/resolved.json --visuals --scripts -o output/enrichment</pre><p>Prefer separate requests once the body is approved. Apply the returned answers to the generated canonical JSON. Use <code>--assets</code> when building with local photos.</p></details>
+<details><summary>Export PowerPoint and exact-size PDF</summary><pre>py -m ppb.cli.app build output/resolved.json -o output/presentation.pptx
+py -m ppb.cli.app pdf output/presentation.pptx -o output/presentation.pdf</pre><p>Install LibreOffice for PDF. One page per slide. PDF page dimensions are checked against the PPTX; fonts and graphical rendering can differ from Microsoft PowerPoint. PDFs do not carry narration.</p></details>
+<details><summary>Package local narration</summary><pre>py -m ppb.cli.app voice-plan output/resolved.json --voice-dir voices
+py -m ppb.cli.app build output/resolved.json --voice-dir voices --require-voices -o output/narrated.pptx</pre><p>Match names to stable IDs, e.g. <code>sld_001_001.mp3</code>. Test audible autoplay in Microsoft PowerPoint. For shared recordings and range assignment, use the project workflow below; VoiceGen API integration is not included.</p></details>
+</section>
+<section class="panel stripe" id="projects"><h2>Save a local project</h2><p>Open <strong>Local projects &amp; narration</strong> in PPB. Your slides, both scripts and voice ranges stay in the project folder. Use these commands on your PC; this page cannot execute them.</p>
+<details open><summary>Create, edit and build</summary><pre>ppb project MyDeck create --source examples/basic.xml
+ppb project MyDeck fields
+ppb project MyDeck slide --help
+ppb project MyDeck build --template-path templates/Template.pptx</pre><p>Use the section, slide, theme and template commands for add, edit, delete and list. Best-effort builds write a diagnostics JSON file and label affected slides.</p></details>
+<details><summary>Translate and add narration</summary><pre>ppb project MyDeck speech-prompt speech.fa.txt prompt.en.txt --translate-to-english
+ppb project MyDeck speech-import response.en.json --language en
+ppb project MyDeck voice-chunks MyDeck/exchange/fa --language fa
+ppb project MyDeck voice-join persian MyDeck/exchange/fa/manifest.json returned_mp3s
+ppb project MyDeck voice-assign sld_001_001 persian --language fa --start-ms 0 --end-ms 12500</pre><p>Persian parts are limited to 4,950 characters. FFmpeg handles media; FFplay lets you audition a range. Build in English by default or select Persian. The Persian VoiceGen handoff is manual; for English Kokoro see section 5. For both languages, check audible PowerPoint autoplay on your PC.</p></details>
+<details><summary>Trial editable curated shapes</summary><pre>ppb catalog CURATED_ASSET_FOLDER
+ppb build examples/curated.demo.json --curated-dir CURATED_ASSET_FOLDER -o output/trial.pptx</pre><p>Verified: four process steps, four year milestones, or three general items. Percentage geometry and other variants are not enabled. Use short labels and supply the local catalog and source deck.</p></details>
+</section>
+<section class="panel stripe" id="advanced"><h2>Voice, research &amp; video</h2><p>Open <strong>Kokoro · Evidence · Timed media</strong> in the desktop app, or run these commands on your PC. This page does not run Python or send requests to localhost.</p>
+<details open><summary>Generate speech without a presentation</summary><pre>py -m pip install -e ".[speech,media,research]"
+ppb voice list
+ppb voice generate --source speech.txt --voice af_heart -o speech.mp3</pre><p>Install the Kokoro v1.0 model files separately. Choose from 28 US and UK voices. Persian uses the existing manual MP3 workflow.</p></details>
+<details><summary>Find a passage and save a private research group</summary><pre>ppb evidence evidence.sqlite3 add textbook.pdf
+ppb evidence evidence.sqlite3 search "reserve liquidity"
+ppb evidence evidence.sqlite3 save "Related evidence" "reserve liquidity" --pick 17</pre><p>Only choose IDs actually returned. These sections stay out of exported slides and notes.</p></details>
+<details><summary>Render synchronized shows and video</summary><pre>ppb workbench capabilities
+ppb media-build --source input.json --voice-dir voices --assets assets --pptx output/timed.pptx --mp4 output/timed.mp4</pre><p>Set millisecond cues inside <code>slide.attributes.temporaryShows</code>. The schema report describes the seven built-in shows. The PowerPoint keeps editable base slides; the MP4 provides portable playback.</p></details>
+<details><summary>Automate with OpenCode or another local client</summary><pre>ppb workbench OPERATION --args payload.json
+ppb serve --port 8766 --workers 2</pre><p>The local API requires a bearer token and stays on loopback. Prefer the CLI for one-off jobs. The handoff guide includes the JSON contract and setup steps.</p></details>
+</section>
+<section class="panel" id="reference"><h2>Know what PPB can render</h2><ul><li>Paragraphs and flat lists from JSON or XML.</li><li>Canonical JSON visuals: one single-series bar/line chart (2–6 categories), one local JPEG/PNG, or one editable 2–6 step process per eligible slide.</li><li>One visual per single-column slide. Alongside a visual: body ≤420 characters and ≤7 lines. No SmartArt or mixed visual layouts.</li></ul><h3>Which files to open</h3><p>Strategy: both persuasion documents once. Research: approved brief and source list. Authoring: Basic Formats, matching interchange examples, generated request. Development: architecture baseline, delta, backlog, template and tests. See <code>PPB_Resource_Usage_Guide.txt</code> for exact filenames and handoff.</p></section>
+</div>
+</div>
+</main>
+<footer>Offline HTML guide · The browser generates prompts; Python commands run on your PC.</footer>
+<script>
+'use strict';
+const get = id => document.getElementById(id);
+const phase=get('phase'), result=get('result'), status=get('status');
+const labels={strategy:'Audience, decision and constraints', research:'Approved strategy brief (required)', request:'Slide context, sourced data and available filenames'};
+function reset(){result.value=''; status.textContent=''; get('copy').disabled=true; get('download').disabled=true;}
+phase.addEventListener('change',()=>{get('request-group').hidden=phase.value!=='request';get('topic-group').hidden=phase.value==='request';get('context-label').textContent=labels[phase.value];get('context').placeholder=phase.value==='strategy'?'Who needs to decide, and what is holding them back?':'';reset();});
+get('studio').addEventListener('submit',async event=>{
+ event.preventDefault(); reset();
+ const stage=phase.value,topic=get('topic').value.trim(), context=get('context').value.trim();
+ try{
+  if (stage!=='request'&&!topic) throw Error('Enter a presentation topic.');
+  if (stage==='strategy') result.value=`Plan a PPB presentation about: ${topic}\nAudience and constraints:\n${context||'Not supplied; ask for essential missing context.'}\nUse the two project persuasion guides only now, if available. Propose the desired decision, overall argument, rationale for each section, slide types, tone, evidence needed, and unresolved questions. Distinguish what is on screen from what the presenter says. Do not research broadly or compose the final deck. End by asking for strategy approval.`;
+  if (stage==='research'){
+   if(!context) throw Error('Paste the approved strategy brief before generating research instructions.');
+   result.value=`Research evidence for this PPB presentation: ${topic}\nApproved brief:\n${context}\nDo not reopen persuasion strategy. Gather only evidence required by the approved brief. For each supported claim return the slide/section key, claim, source URL, date or period, units if relevant, and any caveats. Mark gaps; do not invent data or assemble a PowerPoint. Separate sourced evidence, slide text, and presenter script.`;
+  }
+  if (stage==='request'){
+   const file=get('request').files[0];
+   if(!file||file.size>2000000) throw Error('Select a PPB request JSON under 2 MB.');
+   const form=JSON.parse(await file.text());
+   if(form.format!=='ppb.data-request'||form.version!==1||!Array.isArray(form.requests)||!form.capabilities) throw Error('This is not a PPB version 1 data request.');
+   result.value=`Complete only these PPB requests by ID and field; return a JSON array of {"id","field","value"}. Keep missing evidence null and use listed capabilities only. For a visual return one object with its type and listed fields; omit its ID. A photo needs a user-confirmed local filename. Do not invent evidence. Keep presenter script separate from slide text.\n\nRequest:\n${JSON.stringify(form,null,2)}\n\nSupplied slide context and evidence:\n${context||'None supplied.'}`;
+  }
+  status.textContent='Prompt ready. Nothing was sent.';
+  get('copy').disabled=false;get('download').disabled=false;
+ }catch(error){status.textContent=error.message;}
+});
+get('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(result.value);status.textContent='Prompt copied.';}catch{result.select();status.textContent='Prompt selected. Press Ctrl+C or Command+C.';}});
+get('download').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([result.value],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='ppb-'+phase.value+'-prompt.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+</script>
+</body>
+</html>

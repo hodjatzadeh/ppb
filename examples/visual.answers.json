@@ -1,0 +1,4 @@
+[
+  {"id":"sld_001_001","field":"visual","value":{"type":"chart","title":"Illustrative baseline only","kind":"bar","categories":["Week 1","Week 2","Week 3"],"values":[12,10,11],"unit":"Hours (demo data)"}},
+  {"id":"sld_001_002","field":"visual","value":{"type":"process","title":"Pilot decision sequence","steps":["Measure the result","Compare the baseline","Check the constraints","Choose the next step"]}}
+]

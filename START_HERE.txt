@@ -1,0 +1,9 @@
+PPB v0.8 private developer handoff
+
+1. Extract PPB_v0.8_Runtime.zip (contains editable source, tests and the supplied private PowerPoint template).
+2. Create and activate a Python 3.10+ venv at its root and run: python -m pip install -e ".[test,media,research]"
+3. Try: ppb module strategy info
+4. Try: ppb module strategy ui  (requires Tkinter and a desktop)
+5. Modules are source handoff packs; use this same runtime. The packs are not individually installable distributions.
+6. Start with docs/PPB_MODULAR_ARCHITECTURE_v0.8.md and docs/PPB_GITHUB_MODULE_GUIDE.md.
+7. Do not publish private assets. No remote repository was modified.

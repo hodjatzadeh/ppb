@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 1,
+  "modules": {
+    "core": {
+      "id": "core",
+      "purpose": "Contracts, diagnostics, registry and presentation-neutral transports",
+      "sources": [
+        "modular",
+        "domain",
+        "advanced/runtime",
+        "advanced/service",
+        "advanced/http",
+        "cli/app",
+        "cli/advanced",
+        "desktop",
+        "advanced/desktop",
+        "desktop_project"
+      ],
+      "actions": [
+        "capabilities",
+        "module-inventory"
+      ],
+      "libraries": [
+        "pydantic"
+      ],
+      "extras": [],
+      "tools": [],
+      "ports": [],
+      "sourcePresence": {
+        "modular": true,
+        "domain": true,
+        "advanced/runtime": true,
+        "advanced/service": true,
+        "advanced/http": true,
+        "cli/app": true,
+        "cli/advanced": true,
+        "desktop": true,
+        "advanced/desktop": true,
+        "desktop_project": true
+      },
+      "runtimeSourceVersion": "0.8.0.dev0",
+      "installedDistributionVersion": "0.8.0.dev0",
+      "detectedDependencies": {
+        "pydantic": "2.14.4"
+      },
+      "availableUpdate": null,
+      "readiness": "not-probed"
+    },
+    "workflow": {
+      "id": "workflow",
+      "purpose": "Durable FIFO, operator review, compatible recovery",
+      "sources": [
+        "authoring/contracts",
+        "authoring/pipeline",
+        "authoring/operations"
+      ],
+      "actions": [
+        "pipeline-enqueue",
+        "pipeline-run",
+        "pipeline-status",
+        "pipeline-submit",
+        "pipeline-review",
+        "pipeline-recover",
+        "pipeline-resolve",
+        "pipeline-diagnostics"
+      ],
+      "libraries": [
+        "pydantic"
+      ],
+      "extras": [],
+      "tools": [],
+      "ports": [],
+      "sourcePresence": {
+        "authoring/contracts": true,
+        "authoring/pipeline": true,
+        "authoring/operations": true
+      },
+      "runtimeSourceVersion": "0.8.0.dev0",
+      "installedDistributionVersion": "0.8.0.dev0",
+      "detectedDependencies": {
+        "pydantic": "2.14.4"
+      },
+      "availableUpdate": null,
+      "readiness": "not-probed"
+    },
+    "strategy": {
+      "id": "strategy",
+      "purpose": "Macro rationale before research",
+      "sources": [
+        "authoring/strategy"
+      ],
+      "actions": [
+        "strategy-propose"
+      ],
+      "libraries": [
+        "pydantic"
+      ],
+      "extras": [],
+      "tools": [],
+      "ports": [
+        "strategy.v1"
+      ],
+      "sourcePresence": {
+        "authoring/strategy": true
+      },
+      "runtimeSourceVersion": "0.8.0.dev0",
+      "installedDistributionVersion": "0.8.0.dev0",
+      "detectedDependencies": {
+        "pydantic": "2.14.4"
+      },
+      "availableUpdate": null,
+      "readiness": "not-probed"
+    },
+    "research": {
+      "id": "research",
+      "purpose": "Local retrieval and cited private notes",
+      "sources": [
+        "authoring/research",
+        "advanced/evidence"
+      ],
+      "actions": [
+        "research-collect",
+        "research-search",
+        "research-note",
+        "research-notes"
+      ],
+      "libraries": [
+        "pydantic",
+        "pypdf",
+        "python-pptx",
+        "openpyxl",
+        "python-docx"
+      ],
+      "extras": [
+        "research"
+      ],
+      "tools": [
+        "pandoc [EPUB/ODT/RTF]",
+        "pdftoppm + tesseract [opt-in OCR]"
+      ],
+      "ports": [
+        "research.find.v1"
+      ],
+      "sourcePresence": {
+        "authoring/research": true,
+        "advanced/evidence": true
+      },
+      "runtimeSourceVersion": "0.8.0.dev0",
+      "installedDistributionVersion": "0.8.0.dev0",
+      "detectedDependencies": {
+        "pydantic": "2.14.4",
+        "pypdf": "6.21.4",
+        "python-pptx": "1.0.2",
+        "openpyxl": "3.1.5",
+        "python-docx": "1.2.0"
+      },
+      "availableUpdate": null,
+      "readiness": "not-probed"
+    },
+    "template": {
+      "id": "template",
+      "purpose": "Layout eligibility, inventory and fit",
+      "sources": [
+        "authoring/content_mix",
+        "rendering/template",
+        "rendering/curated"
+      ],
+      "actions": [
+        "strategy-template",
+        "mix-inventory",
+        "mix-fit",
+        "mix-prompt",
+        "template-catalog"
+      ],
+      "libraries": [
+        "python-pptx",
+        "lxml",
+        "openpyxl"
+      ],
+      "extras": [],
+      "tools": [],
+      "ports": [
+        "template.v1"
+      ],
+      "sourcePresence": {
+        "authoring/content_mix": true,
+        "rendering/template": true,
+        "rendering/curated": true
+      },
+      "runtimeSourceVersion": "0.8.0.dev0",
+      "installedDistributionVersion": "0.8.0.dev0",
+      "detectedDependencies": {
+        "python-pptx": "1.0.2",
+        "lxml": "6.1.3",
+        "openpyxl": "3.1.5"
+      },
+      "availableUpdate": null,
+      "readiness": "not-probed"
+    },
+    "authoring": {
+      "id": "authoring",
+      "purpose": "Read, validate and enrich semantic inputs",
+      "sources": [
+        "serialization",
+        "application/prepare",
+        "application/edit",
+        "application/validate",
+        "application/capabilities"
+      ],
+      "actions": [
+        "author-prompt",
+        "author-validate",
+        "author-apply"
+      ],
+      "libraries": [
+        "pydantic"
+      ],
+      "extras": [],
+      "tools": [],
+      "ports": [],
+      "sourcePresence": {
+        "serialization": true,
+        "application/prepare": true,
+        "application/edit": true,
+        "application/validate": true,
+        "application/capabilities": true
+      },
+      "runtimeSourceVersion": "0.8.0.dev0",
+      "installedDistributionVersion": "0.8.0.dev0",
+      "detectedDependencies": {
+        "pydantic": "2.14.4"
+      },
+      "availableUpdate": null,
+      "readiness": "not-probed"
+    },
+    "project": {
+      "id": "project",
+      "purpose": "Local data store, CRUD and authoring sessions",
+      "sources": [
+        "storage",
+        "application/project_build",
+        "cli/project"
+      ],
+      "actions": [
+        "project-command"
+      ],
+      "libraries": [],
+      "extras": [],
+      "tools": [],
+      "ports": [],
+      "sourcePresence": {
+        "storage": true,
+        "application/project_build": true,
+        "cli/project": true
+      },
+      "runtimeSourceVersion": "0.8.0.dev0",
+      "installedDistributionVersion": "0.8.0.dev0",
+      "detectedDependencies": {},
+      "availableUpdate": null,
+      "readiness": "not-probed"
+    },
+    "narration": {
+      "id": "narration",
+      "purpose": "Scripts, language exchange, timeline ranges and synthesis",
+      "sources": [
+        "application/narration",
+        "application/voice",
+        "advanced/speech"
+      ],
+      "actions": [
+        "voice-list",
+        "voice-generate",
+        "voice-project",
+        "narration-plan"
+      ],
+      "libraries": [
+        "kokoro-onnx",
+        "numpy"
+      ],
+      "extras": [
+        "speech"
+      ],
+      "tools": [
+        "ffmpeg",
+        "ffprobe",
+        "eSpeak NG [Kokoro]"
+      ],
+      "ports": [],
+      "sourcePresence": {
+        "application/narration": true,
+        "application/voice": true,
+        "advanced/speech": true
+      },
+      "runtimeSourceVersion": "0.8.0.dev0",
+      "installedDistributionVersion": "0.8.0.dev0",
+      "detectedDependencies": {
+        "kokoro-onnx": null,
+        "numpy": "2.5.5"
+      },
+      "availableUpdate": null,
+      "readiness": "not-probed"
+    },
+    "pptx": {
+      "id": "pptx",
+      "purpose": "Native PowerPoint, shapes, charts, narration and show timing",
+      "sources": [
+        "application/build",
+        "rendering/pptx_renderer",
+        "rendering/visuals",
+        "rendering/audio",
+        "rendering/native_show"
+      ],
+      "actions": [
+        "pptx-build"
+      ],
+      "libraries": [
+        "python-pptx",
+        "lxml",
+        "pydantic",
+        "Pillow",
+        "matplotlib"
+      ],
+      "extras": [],
+      "tools": [
+        "ffprobe [narration timing]"
+      ],
+      "ports": [],
+      "sourcePresence": {
+        "application/build": true,
+        "rendering/pptx_renderer": true,
+        "rendering/visuals": true,
+        "rendering/audio": true,
+        "rendering/native_show": true
+      },
+      "runtimeSourceVersion": "0.8.0.dev0",
+      "installedDistributionVersion": "0.8.0.dev0",
+      "detectedDependencies": {
+        "python-pptx": "1.0.2",
+        "lxml": "6.1.3",
+        "pydantic": "2.14.4",
+        "Pillow": "12.3.0",
+        "matplotlib": "3.11.2"
+      },
+      "availableUpdate": null,
+      "readiness": "not-probed"
+    },
+    "pdf": {
+      "id": "pdf",
+      "purpose": "Static exact-size conversion and validation",
+      "sources": [
+        "rendering/pdf"
+      ],
+      "actions": [
+        "pdf-export"
+      ],
+      "libraries": [
+        "python-pptx",
+        "pypdf"
+      ],
+      "extras": [],
+      "tools": [
+        "LibreOffice"
+      ],
+      "ports": [],
+      "sourcePresence": {
+        "rendering/pdf": true
+      },
+      "runtimeSourceVersion": "0.8.0.dev0",
+      "installedDistributionVersion": "0.8.0.dev0",
+      "detectedDependencies": {
+        "python-pptx": "1.0.2",
+        "pypdf": "6.21.4"
+      },
+      "availableUpdate": null,
+      "readiness": "not-probed"
+    },
+    "video": {
+      "id": "video",
+      "purpose": "Rendered MP4 timeline and graphical plugins",
+      "sources": [
+        "advanced/movie",
+        "advanced/shows"
+      ],
+      "actions": [
+        "media-build"
+      ],
+      "libraries": [
+        "python-pptx",
+        "lxml",
+        "pydantic",
+        "Pillow",
+        "pypdfium2"
+      ],
+      "extras": [
+        "media"
+      ],
+      "tools": [
+        "ffmpeg",
+        "ffprobe",
+        "LibreOffice"
+      ],
+      "ports": [],
+      "sourcePresence": {
+        "advanced/movie": true,
+        "advanced/shows": true
+      },
+      "runtimeSourceVersion": "0.8.0.dev0",
+      "installedDistributionVersion": "0.8.0.dev0",
+      "detectedDependencies": {
+        "python-pptx": "1.0.2",
+        "lxml": "6.1.3",
+        "pydantic": "2.14.4",
+        "Pillow": "12.3.0",
+        "pypdfium2": "5.15.2"
+      },
+      "availableUpdate": null,
+      "readiness": "not-probed"
+    }
+  }
+}

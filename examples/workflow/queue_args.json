@@ -1,0 +1,28 @@
+{
+  "db": "output/workflow/queue.sqlite3",
+  "plan": [
+    {
+      "port": "strategy.v1",
+      "mode": "local",
+      "args": {
+        "topic": "Settlement pilot",
+        "audience": "Product and risk leads",
+        "decision": "Approve a capped comparison pilot",
+        "barrier": "risk",
+        "success": "Record a signed stop/go decision against agreed thresholds",
+        "availableRoles": [
+          "Slide",
+          "SlideCompare"
+        ]
+      }
+    },
+    {
+      "port": "template.v1",
+      "args": {
+        "candidates": [
+          "templates/Template.pptx"
+        ]
+      }
+    }
+  ]
+}

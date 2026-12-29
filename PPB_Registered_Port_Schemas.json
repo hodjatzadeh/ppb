@@ -1,0 +1,456 @@
+{
+  "strategy.v1": {
+    "request": {
+      "additionalProperties": false,
+      "properties": {
+        "topic": {
+          "maxLength": 180,
+          "minLength": 1,
+          "title": "Topic",
+          "type": "string"
+        },
+        "audience": {
+          "maxLength": 220,
+          "minLength": 1,
+          "title": "Audience",
+          "type": "string"
+        },
+        "decision": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Decision",
+          "type": "string"
+        },
+        "barrier": {
+          "enum": [
+            "trust",
+            "complexity",
+            "direction",
+            "definition",
+            "risk",
+            "delay",
+            "proof",
+            "ownership",
+            "options",
+            "identity"
+          ],
+          "title": "Barrier",
+          "type": "string"
+        },
+        "success": {
+          "maxLength": 250,
+          "minLength": 1,
+          "title": "Success",
+          "type": "string"
+        },
+        "availableRoles": {
+          "items": {
+            "enum": [
+              "Slide",
+              "Slide2C",
+              "SlideCompare"
+            ],
+            "type": "string"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "title": "Availableroles",
+          "type": "array"
+        }
+      },
+      "required": [
+        "topic",
+        "audience",
+        "decision",
+        "barrier",
+        "success"
+      ],
+      "title": "StrategyInput",
+      "type": "object"
+    },
+    "result": {
+      "$defs": {
+        "SectionPlan": {
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "maxLength": 100,
+              "minLength": 1,
+              "title": "Name",
+              "type": "string"
+            },
+            "rationale": {
+              "maxLength": 480,
+              "minLength": 1,
+              "title": "Rationale",
+              "type": "string"
+            },
+            "evidenceNeeded": {
+              "maxLength": 380,
+              "minLength": 1,
+              "title": "Evidenceneeded",
+              "type": "string"
+            },
+            "slideRole": {
+              "enum": [
+                "Slide",
+                "Slide2C",
+                "SlideCompare"
+              ],
+              "title": "Sliderole",
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "rationale",
+            "evidenceNeeded",
+            "slideRole"
+          ],
+          "title": "SectionPlan",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "route": {
+          "maxLength": 90,
+          "minLength": 1,
+          "title": "Route",
+          "type": "string"
+        },
+        "supportingRoute": {
+          "maxLength": 90,
+          "minLength": 1,
+          "title": "Supportingroute",
+          "type": "string"
+        },
+        "tone": {
+          "maxLength": 140,
+          "minLength": 1,
+          "title": "Tone",
+          "type": "string"
+        },
+        "overallRationale": {
+          "maxLength": 1400,
+          "minLength": 1,
+          "title": "Overallrationale",
+          "type": "string"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/$defs/SectionPlan"
+          },
+          "maxItems": 8,
+          "minItems": 2,
+          "title": "Sections",
+          "type": "array"
+        },
+        "decision": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Decision",
+          "type": "string"
+        },
+        "success": {
+          "maxLength": 250,
+          "minLength": 1,
+          "title": "Success",
+          "type": "string"
+        },
+        "state": {
+          "const": "proposed",
+          "default": "proposed",
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "route",
+        "supportingRoute",
+        "tone",
+        "overallRationale",
+        "sections",
+        "decision",
+        "success"
+      ],
+      "title": "Brief",
+      "type": "object"
+    }
+  },
+  "template.v1": {
+    "request": {
+      "$defs": {
+        "Brief": {
+          "additionalProperties": false,
+          "properties": {
+            "route": {
+              "maxLength": 90,
+              "minLength": 1,
+              "title": "Route",
+              "type": "string"
+            },
+            "supportingRoute": {
+              "maxLength": 90,
+              "minLength": 1,
+              "title": "Supportingroute",
+              "type": "string"
+            },
+            "tone": {
+              "maxLength": 140,
+              "minLength": 1,
+              "title": "Tone",
+              "type": "string"
+            },
+            "overallRationale": {
+              "maxLength": 1400,
+              "minLength": 1,
+              "title": "Overallrationale",
+              "type": "string"
+            },
+            "sections": {
+              "items": {
+                "$ref": "#/$defs/SectionPlan"
+              },
+              "maxItems": 8,
+              "minItems": 2,
+              "title": "Sections",
+              "type": "array"
+            },
+            "decision": {
+              "maxLength": 240,
+              "minLength": 1,
+              "title": "Decision",
+              "type": "string"
+            },
+            "success": {
+              "maxLength": 250,
+              "minLength": 1,
+              "title": "Success",
+              "type": "string"
+            },
+            "state": {
+              "const": "proposed",
+              "default": "proposed",
+              "title": "State",
+              "type": "string"
+            }
+          },
+          "required": [
+            "route",
+            "supportingRoute",
+            "tone",
+            "overallRationale",
+            "sections",
+            "decision",
+            "success"
+          ],
+          "title": "Brief",
+          "type": "object"
+        },
+        "SectionPlan": {
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "maxLength": 100,
+              "minLength": 1,
+              "title": "Name",
+              "type": "string"
+            },
+            "rationale": {
+              "maxLength": 480,
+              "minLength": 1,
+              "title": "Rationale",
+              "type": "string"
+            },
+            "evidenceNeeded": {
+              "maxLength": 380,
+              "minLength": 1,
+              "title": "Evidenceneeded",
+              "type": "string"
+            },
+            "slideRole": {
+              "enum": [
+                "Slide",
+                "Slide2C",
+                "SlideCompare"
+              ],
+              "title": "Sliderole",
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "rationale",
+            "evidenceNeeded",
+            "slideRole"
+          ],
+          "title": "SectionPlan",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "brief": {
+          "$ref": "#/$defs/Brief"
+        },
+        "candidates": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 25,
+          "minItems": 1,
+          "title": "Candidates",
+          "type": "array"
+        }
+      },
+      "required": [
+        "brief",
+        "candidates"
+      ],
+      "title": "TemplateRequest",
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "candidate",
+            "needs-template"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "selected": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Selected"
+        },
+        "candidates": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Candidates",
+          "type": "array"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "selected",
+        "candidates",
+        "rationale"
+      ],
+      "title": "TemplateChoice",
+      "type": "object"
+    }
+  },
+  "research.find.v1": {
+    "request": {
+      "additionalProperties": false,
+      "properties": {
+        "db": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Db",
+          "type": "string"
+        },
+        "query": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Query",
+          "type": "string"
+        },
+        "limit": {
+          "default": 8,
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "db",
+        "query"
+      ],
+      "title": "Query",
+      "type": "object"
+    },
+    "result": {
+      "$defs": {
+        "Passage": {
+          "additionalProperties": false,
+          "properties": {
+            "passageId": {
+              "exclusiveMinimum": 0,
+              "title": "Passageid",
+              "type": "integer"
+            },
+            "sourceId": {
+              "title": "Sourceid",
+              "type": "string"
+            },
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "uri": {
+              "title": "Uri",
+              "type": "string"
+            },
+            "locator": {
+              "title": "Locator",
+              "type": "string"
+            },
+            "text": {
+              "title": "Text",
+              "type": "string"
+            },
+            "rank": {
+              "title": "Rank",
+              "type": "number"
+            }
+          },
+          "required": [
+            "passageId",
+            "sourceId",
+            "name",
+            "uri",
+            "locator",
+            "text",
+            "rank"
+          ],
+          "title": "Passage",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "passages": {
+          "items": {
+            "$ref": "#/$defs/Passage"
+          },
+          "maxItems": 20,
+          "title": "Passages",
+          "type": "array"
+        }
+      },
+      "required": [
+        "passages"
+      ],
+      "title": "Passages",
+      "type": "object"
+    }
+  }
+}

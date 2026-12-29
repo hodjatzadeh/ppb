@@ -1,0 +1,3 @@
+- `earth.jpg`: NASA (Blue Marble), https://commons.wikimedia.org/wiki/File:Earth_Western_Hemisphere.jpg
+- `lakes.jpg`: NASA, https://commons.wikimedia.org/wiki/File:Great_Lakes_from_space.jpg
+- Geography is illustrative and does not depict any actual payment route or adoption level.

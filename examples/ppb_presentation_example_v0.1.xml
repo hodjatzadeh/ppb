@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ppb:PresentationDocument xmlns:ppb="https://ppb.example/schema/presentation/1.0" schemaVersion="1.0.0" documentStatus="ready">
+  <ppb:Presentation id="pres_demo_001">
+    <ppb:Title>Market Overview</ppb:Title>
+    <ppb:Heading>Market Overview and Strategic Context</ppb:Heading>
+    <ppb:Attributes><ppb:Attribute name="owner" type="string">Strategy Team</ppb:Attribute></ppb:Attributes>
+    <ppb:Sections>
+      <ppb:Section id="sec_context">
+        <ppb:Title>Market Context</ppb:Title><ppb:Heading>Understanding the Market</ppb:Heading><ppb:Attributes/>
+        <ppb:Slides><ppb:Slide id="sld_context_001">
+          <ppb:Title>Market Size</ppb:Title><ppb:Heading>The Market Is Expanding</ppb:Heading>
+          <ppb:ReferenceIds><ppb:ReferenceId>ref_report_2026</ppb:ReferenceId></ppb:ReferenceIds>
+          <ppb:Content>
+            <ppb:Paragraph id="blk_par_001"><ppb:Title>Recent Growth</ppb:Title><ppb:Text>The market has expanded over the measured period.</ppb:Text><ppb:Description>Replace this sample with validated source data.</ppb:Description></ppb:Paragraph>
+            <ppb:List id="blk_list_001" ordered="false"><ppb:Title>Key Drivers</ppb:Title><ppb:Items><ppb:Item>Increasing customer demand</ppb:Item><ppb:Item>New distribution channels</ppb:Item><ppb:Item>Improved product availability</ppb:Item></ppb:Items></ppb:List>
+          </ppb:Content>
+          <ppb:PresenterScript>Explain the growth drivers and qualify the evidence.</ppb:PresenterScript>
+        </ppb:Slide></ppb:Slides>
+      </ppb:Section>
+    </ppb:Sections>
+  </ppb:Presentation>
+  <ppb:Opening enabled="true" titleMode="presentation_title"/>
+  <ppb:References title="References"><ppb:Heading>Sources and Further Reading</ppb:Heading><ppb:Reference id="ref_report_2026"><ppb:Authors><ppb:Author>Example Research Group</ppb:Author></ppb:Authors><ppb:Title>Annual Market Report</ppb:Title><ppb:Year>2026</ppb:Year><ppb:URL>https://example.org/report</ppb:URL></ppb:Reference></ppb:References>
+  <ppb:Closing enabled="true"><ppb:Title>Thank You</ppb:Title></ppb:Closing>
+</ppb:PresentationDocument>

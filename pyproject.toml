@@ -1,0 +1,26 @@
+[project]
+name = "ppb"
+version = "0.8.0.dev0"
+description = "Local semantic PowerPoint Builder"
+requires-python = ">=3.10"
+dependencies = ["python-pptx>=1.0.2,<2", "lxml>=4.9,<7", "pydantic>=2.8,<3", "Pillow>=10,<13", "matplotlib>=3.8,<4", "pypdf>=5,<7", "openpyxl>=3.1,<4"]
+
+[project.scripts]
+ppb = "ppb.cli.app:main"
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["ppb*"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+speech = ["kokoro-onnx>=0.4.9,<0.6"]
+media = ["pypdfium2>=4.30,<6"]
+research = ["python-docx>=1.1,<2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
